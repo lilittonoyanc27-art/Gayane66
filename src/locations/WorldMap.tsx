@@ -20,7 +20,6 @@ export const LOCATIONS = [
   { id: 'cafeteria', es: 'Cafetería', hy: 'Սրճարան', icon: '☕', roof: '#92400e', wall: '#fef3c7', desc: 'Conversaciones reales', descHy: 'Իրական զրույցներ' },
   { id: 'biblioteca', es: 'Biblioteca', hy: 'Գրադարան', icon: '📚', roof: '#6366f1', wall: '#eef2ff', desc: 'Lectura y estudio creativo', descHy: 'Ընթերցանություն և ստեղծագործական ստուդիա' },
   { id: 'escuela', es: 'Escuela de español', hy: 'Իսպաներենի դպրոց', icon: '🏫', roof: '#e11d48', wall: '#fff1f2', desc: 'Academia de gramática A1–B2', descHy: 'Քերականության ակադեմիա A1–B2' },
-  { id: 'casino', es: 'Casino intelectual', hy: 'Ինտելեկտուալ ակումբ', icon: '🎰', roof: '#7c3aed', wall: '#f5f3ff', desc: 'Rueda, Pasapalabra, rapidez (sin apuestas)', descHy: 'Անիվ, Պասապալաբրա, արագություն (առանց խաղադրույքների)' },
   { id: 'agencia', es: 'Agencia de viajes', hy: 'Տուրիստական գործակալություն', icon: '🧳', roof: '#14b8a6', wall: '#f0fdfa', desc: '8 ciudades y tu pasaporte', descHy: '8 քաղաք և քո անձնագիրը' },
   { id: 'misterio', es: 'Casa misteriosa', hy: 'Խորհրդավոր տուն', icon: '🕯️', roof: '#334155', wall: '#f1f5f9', desc: 'Detective Gayane: 6 casos', descHy: 'Խուզարկու Գայանե՝ 6 գործ' },
   { id: 'parque', es: 'Parque de aventuras', hy: 'Արկածների այգի', icon: '⛄', roof: '#38bdf8', wall: '#f0f9ff', desc: 'Aventuras de invierno', descHy: 'Ձմեռային արկածներ' },

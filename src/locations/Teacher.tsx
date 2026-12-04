@@ -71,7 +71,7 @@ export default function Teacher() {
             <GameCard icon="⚔️" title="Duelo de gramática" hy="Քերականական մենամարտ" onClick={() => go('escuela/duelo')} />
             <GameCard icon="⚡" title="Conjugación rápida" hy="Արագ խոնարհում" onClick={() => go('escuela/conjugar')} />
             <GameCard icon="📺" title="Millonario" hy="Միլիոնատեր" onClick={() => go('tv')} />
-            <GameCard icon="⏱️" title="Concurso rápido" hy="Արագության վիկտորինա" onClick={() => go('casino/rapido')} />
+            <GameCard icon="⏱️" title="Concurso rápido" hy="Արագության վիկտորինա" onClick={() => go('plaza/rapido')} />
             <GameCard icon="🗣️" title="Alias" hy="Բացատրիր բառը" onClick={() => go('plaza/alias')} />
             <GameCard icon="🕵️" title="Detective juntas" hy="Համատեղ հետաքննություն" onClick={() => go('misterio')} />
             <GameCard icon="👩‍🍳" title="Cocinar juntas" hy="Միասին ճաշ եփել" onClick={() => go('cocina')} />
@@ -79,7 +79,7 @@ export default function Teacher() {
             <GameCard icon="💬" title="Conversación" hy="Զրույց" onClick={() => go('cafeteria')} />
             <GameCard icon="♟️" title="Ajedrez" hy="Շախմատ" onClick={() => go('plaza/ajedrez')} />
             <GameCard icon="🃏" title="Cartas UNO" hy="Քարտեր" onClick={() => go('plaza/uno')} />
-            <GameCard icon="✅" title="Verdad o mentira" hy="Ճիշտ թե սուտ" onClick={() => go('casino/verdad')} />
+            <GameCard icon="✅" title="Verdad o mentira" hy="Ճիշտ թե սուտ" onClick={() => go('plaza/verdad')} />
           </div>
         )}
         {tab === 'errores' && (

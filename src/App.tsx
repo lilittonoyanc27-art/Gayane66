@@ -25,7 +25,6 @@ const pages: Record<string, React.LazyExoticComponent<React.ComponentType<{ rout
   agencia: lazy(() => import('./games/Travel')),
   misterio: lazy(() => import('./games/Mystery')),
   parque: lazy(() => import('./games/Winter')),
-  casino: lazy(() => import('./games/Casino')),
   plaza: lazy(() => import('./games/board/Plaza')),
 };
 

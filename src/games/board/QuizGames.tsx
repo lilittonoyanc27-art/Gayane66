@@ -1,40 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Screen, GameCard, Confetti, shuffle, pick, useCountdown, TimerBadge, PlayerSetup, makePlayers, Scoreboard, Winner, type PlayMode, type Player } from '../components/ui';
-import { Es } from '../components/Translate';
-import { QUIZ } from '../data/quiz';
-import { gameWords } from '../data';
-import { conjugate, TENSE_NAMES, PERSONS } from '../core/conjugate';
-import { COMMON_VERBS } from '../data/grammarItems';
-import { useGame } from '../core/store';
-import { go } from '../core/router';
-import { speak, norm } from '../core/speech';
-import { sfx } from '../core/sound';
-
-export default function Casino({ route }: { route: string[] }) {
-  const sub = route[1];
-  const S = (t: string, hy: string, icon: string, el: React.ReactNode) => <Screen title={t} hy={hy} icon={icon} back="casino">{el}</Screen>;
-  if (sub === 'rapido') return S('Quiz de velocidad', 'Արագության վիկտորինա', '⚡', <Speed />);
-  if (sub === 'verdad') return S('¿Verdadero o falso?', 'Ճիշտ է, թե սխալ', '✅', <TrueFalse />);
-  if (sub === 'rueda') return S('La rueda de la fortuna', 'Հրաշքների դաշտ', '🎡', <Wheel />);
-  if (sub === 'pasapalabra') return S('Pasapalabra', 'Պասապալաբրա', '🔤', <Pasapalabra />);
-  return (
-    <Screen title="Casino intelectual" hy="Ինտելեկտուալ ակումբ · առանց խաղադրույքների" icon="🎰">
-      <div className="space-y-3">
-        <div className="rounded-[2rem] bg-gradient-to-br from-purple-900 to-indigo-900 p-6 text-center text-white shadow-2xl">
-          <div className="text-6xl">🎡🔤⚡</div>
-          <Es as="p" className="text-lg" text="Aquí solo se juega con la cabeza. No hay apuestas ni dinero real: solo puntos y monedas del juego." hy="Այստեղ խաղում են միայն գլխով։ Խաղադրույքներ և իրական գումար չկան՝ միայն խաղային միավորներ և մետաղադրամներ։" />
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <GameCard icon="⚡" title="Quiz de velocidad" hy="60 վայրկյան, որքան հնարավոր է շատ" onClick={() => go('casino/rapido')} />
-          <GameCard icon="✅" title="Verdadero o falso" hy="Ճիշտ է, թե սխալ" onClick={() => go('casino/verdad')} color="from-emerald-100 to-cielo-100" />
-          <GameCard icon="🎡" title="Rueda de la fortuna" hy="Պտտիր անիվը և գուշակիր տառերը" onClick={() => go('casino/rueda')} color="from-amber-100 to-rosa-100" />
-          <GameCard icon="🔤" title="Pasapalabra" hy="Այբուբենի անիվ՝ A-ից Z" onClick={() => go('casino/pasapalabra')} color="from-cielo-100 to-lila-100" />
-        </div>
-      </div>
-    </Screen>
-  );
-}
+import { Confetti, shuffle, pick, useCountdown, TimerBadge, PlayerSetup, makePlayers, Scoreboard, Winner, type PlayMode, type Player } from '../../components/ui';
+import { Es } from '../../components/Translate';
+import { QUIZ } from '../../data/quiz';
+import { gameWords } from '../../data';
+import { conjugate, TENSE_NAMES, PERSONS } from '../../core/conjugate';
+import { COMMON_VERBS } from '../../data/grammarItems';
+import { useGame } from '../../core/store';
+import { speak, norm } from '../../core/speech';
+import { sfx } from '../../core/sound';
 
 interface SQ { q: string; hy?: string; opts: string[]; a: string }
 function speedQ(): SQ {
@@ -50,7 +24,7 @@ function speedQ(): SQ {
   return { q: `«${w.hy}» = ?`, opts: shuffle([w.es, ...fill.map((x) => x.es)]), a: w.es };
 }
 
-function Speed() {
+export function Speed() {
   const [mode, setMode] = useState<PlayMode | null>(null);
   if (!mode) return <div className="mx-auto max-w-lg space-y-3"><div className="card"><Es as="p" text="Tienes sesenta segundos. Cada respuesta correcta suma un punto; cada error resta medio." hy="Ունես 60 վայրկյան։ Ամեն ճիշտ պատասխանը +1 միավոր է, սխալը՝ −0.5։" /></div><PlayerSetup onStart={setMode} /></div>;
   return <SpeedGame key={mode} mode={mode} onExit={() => setMode(null)} />;
@@ -109,7 +83,7 @@ function tfQ(): TF {
   const q = pick(QUIZ); const truth = Math.random() < 0.5; const shown = truth ? q.options[q.answer] : pick(q.options.filter((_, k) => k !== q.answer));
   return { s: `${q.q} → ${shown}`, hy: '', ok: truth, why: q.options[q.answer] };
 }
-function TrueFalse() {
+export function TrueFalse() {
   const { answer, reward, track, gamePlayed } = useGame();
   const [q, setQ] = useState(tfQ);
   const [n, setN] = useState(0); const [score, setScore] = useState(0); const [streak, setStreak] = useState(0); const [fb, setFb] = useState<boolean | null>(null);
@@ -140,7 +114,7 @@ const PHRASES = [
 const SECTORS = [100, 200, 300, 500, 150, 'Quiebra', 250, 400, 'Pierde turno', 600, 50, 800];
 const ALPHA = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
 const VOWELS = 'AEIOU';
-function Wheel() {
+export function Wheel() {
   const [mode, setMode] = useState<PlayMode | null>(null);
   if (!mode) return <div className="mx-auto max-w-lg space-y-3"><div className="card"><Es as="p" text="Gira la rueda, di una consonante y gana puntos por cada letra. Las vocales cuestan cien puntos. Resuelve la frase para ganar." hy="Պտտիր անիվը, ասա բաղաձայն և ստացիր միավորներ յուրաքանչյուր տառի համար։ Ձայնավորն արժե 100 միավոր։ Գուշակիր արտահայտությունը՝ հաղթելու համար։" /></div><PlayerSetup onStart={setMode} /></div>;
   return <WheelGame key={mode} mode={mode} onExit={() => setMode(null)} />;
@@ -229,7 +203,7 @@ function WheelGame({ mode, onExit }: { mode: PlayMode; onExit: () => void }) {
 }
 
 // ---------- Pasapalabra ----------
-function Pasapalabra() {
+export function Pasapalabra() {
   const { answer, reward, track, gamePlayed, teacherMode } = useGame();
   const build = () => {
     const ws = shuffle(gameWords({ minLen: 3, maxLen: 11 }));
